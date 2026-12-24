@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: gdrive-s3
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    autoDeploy: false
+    envVars:
+      - key: RCLONE_CONFIG_DATA
+        sync: false
+      - key: S3_ACCESS_KEY
+        generateValue: true
+      - key: S3_SECRET_KEY
+        generateValue: true
