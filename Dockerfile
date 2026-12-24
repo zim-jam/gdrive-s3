@@ -11,8 +11,5 @@ RUN mkdir -p /config/rclone /tmp/rclone-cache
 
 EXPOSE 8080
 
-CMD printf '%s\n' "$RCLONE_CONFIG_DATA" > "$RCLONE_CONFIG" && \
-    exec rclone serve s3 gdrive: \
-      --addr "0.0.0.0:${PORT:-8080}" \
-      --auth-key "${S3_ACCESS_KEY},${S3_SECRET_KEY}"
-      
+ENTRYPOINT ["/bin/sh", "-c"]
+CMD ['printf "%s\n" "$RCLONE_CONFIG_DATA" > "$RCLONE_CONFIG" && exec rclone serve s3 gdrive: --addr "0.0.0.0:${PORT:-8080}" --auth-key "${S3_ACCESS_KEY},${S3_SECRET_KEY}"']
